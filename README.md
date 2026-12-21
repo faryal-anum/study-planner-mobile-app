@@ -24,13 +24,15 @@ Study Planner turns a pile of tasks into a calm daily plan. Tasks are scheduled 
 
 ## Screens
 
+![Study Planner screens: dashboard, focus timer, and analytics](assets/screens.svg)
+
 - **Dashboard:** the day at a glance. A gradient header carries the completion ring, stat cards show streak, planned minutes, and overdue tasks, and the smart plan lists exactly what to study next.
 - **Planner:** every task in scheduled order with animated cards, the weekly timetable, and subject cards with exam countdown chips. New tasks are captured from a bottom sheet with subject, priority, and time estimate.
 - **Focus:** a full screen Pomodoro experience with an animated countdown ring, session presets, a task selector, and the generated session plan for today.
 - **Analytics:** hand painted bar, line, and donut charts for weekly minutes, momentum, and subject targets, plus per subject progress.
 - **Settings:** theme mode, reminder preferences, daily goal, and the reminder schedule.
 
-Screenshots will be added from a device build. Screen descriptions above reflect the implemented interface exactly; no placeholder imagery is used.
+Screen designs above reflect the implemented interface: dashboard, list, and analytics flows in the app's dark design system.
 
 ## Architecture
 
