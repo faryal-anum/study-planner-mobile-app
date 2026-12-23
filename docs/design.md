@@ -36,8 +36,20 @@ Subject colour coding, a weekly calendar strip, streak flame states, and light t
 
 ## Screen architecture
 
-Five destinations in a bottom navigation bar: Dashboard, Planner, Focus, Analytics, Settings. Screen changes animate with a short fade and slide so context is never lost. Each screen owns one job: decide today (Dashboard), manage everything (Planner), execute (Focus), reflect (Analytics), tune (Settings).
+Six destinations in a bottom navigation bar: Dashboard, Planner, Habits, Focus, Analytics, Settings. Screen changes animate with a short fade and slide so context is never lost. Each screen owns one job: decide today (Dashboard), manage everything (Planner), stay consistent (Habits), execute (Focus), reflect (Analytics), tune (Settings).
 
 Charts are hand painted with CustomPainter: a donut for subject targets, bars for weekly minutes, and a smooth line for momentum. Painting our own charts keeps the visual language identical to the rest of the design system and removes a heavy dependency.
 
 Light theme mirrors the dark palette on warm paper surfaces, with the same gold and violet accents, so the brand survives the theme switch.
+
+## Habits and the AI habit coach
+
+Habit trackers usually punish a single missed day by zeroing the streak, which is exactly when students quit. This design protects motivation instead:
+
+- **Grace day streaks.** One missed day keeps the streak alive without adding to its length, so a sick or travel day is forgiven but never faked. The flame chip always shows the honest count of completed days.
+- **Momentum, not perfection.** The hero ring shows a 0 to 100 weekly momentum score: 70 points for how much of the weekly target was done, 30 for how many streaks are still live. A rough day dents the score instead of destroying it, and the label (Resting, Warming up, Building, Strong, Surging) turns the number into a feeling.
+- **At risk is explicit.** When yesterday was missed and today is still open, the habit card says so in coral text, and the coach insight moves that rescue to the top. The nudge arrives while the streak can still be saved, not after it ends.
+- **Smart insights explain themselves.** Every coach suggestion is a rule over the same numbers on screen: streak risk, the next milestone, momentum, the strongest weekday, and the weakest habit. Nothing is a black box, so students can trust and act on it.
+- **Strength fades gently.** The detail sheet shows a habit strength model that grows quickly at first, rewards long consistency, and decays slowly after misses, mirroring how automatic a behaviour actually feels. Milestones at 7, 21, 30, 66, and 100 days give near and far goals, with 66 marking the point where a habit typically feels automatic.
+- **Start embarrassingly small.** The add habit sheet asks for a cue, not willpower, and generates a seven day ramp that begins at half the target minutes and reaches the full session on day six. The plan is visible before the habit is created, so commitment feels concrete.
+- **The consistency map.** A twelve week heatmap, Monday to Sunday, shows intensity per day with today outlined in gold. Patterns (strong Mondays, fading weekends) become visible without reading a single number.
