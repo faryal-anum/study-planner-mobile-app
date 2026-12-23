@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../habit_logic.dart';
 import '../models/study_models.dart';
 import '../planner_logic.dart';
 import '../theme/app_theme.dart';
@@ -64,9 +65,78 @@ class PlannerStore extends ChangeNotifier {
         isDone: true,
       ),
     ];
+    _habits = [
+      Habit(
+        id: 'h1',
+        name: 'Morning revision sprint',
+        cue: 'After breakfast',
+        iconKey: 'book',
+        accentIndex: 0,
+        targetDaysPerWeek: 6,
+        reminderHour: 8,
+        completedDays: _habitHistory(now, days: 45, missedOffsets: {6, 13, 21, 29, 37}),
+      ),
+      Habit(
+        id: 'h2',
+        name: 'Code practice session',
+        cue: 'After lunch',
+        iconKey: 'code',
+        accentIndex: 1,
+        targetDaysPerWeek: 5,
+        reminderHour: 14,
+        completedDays: _habitHistory(now, days: 38, missedOffsets: {0, 3, 9, 16, 23, 30}),
+      ),
+      Habit(
+        id: 'h3',
+        name: 'Evening walk and stretch',
+        cue: 'After evening study',
+        iconKey: 'fitness',
+        accentIndex: 2,
+        targetDaysPerWeek: 5,
+        reminderHour: 18,
+        reminderMinute: 30,
+        completedDays: _habitHistory(now, days: 30, missedOffsets: {0, 1, 6, 13, 20, 27}),
+      ),
+      Habit(
+        id: 'h4',
+        name: 'Vocabulary flashcards',
+        cue: 'Before bed',
+        iconKey: 'language',
+        accentIndex: 3,
+        targetDaysPerWeek: 7,
+        reminderHour: 21,
+        completedDays: _habitHistory(now, days: 24, missedOffsets: {4, 11, 18}),
+      ),
+      Habit(
+        id: 'h5',
+        name: 'Plan tomorrow tonight',
+        cue: 'After dinner',
+        iconKey: 'plan',
+        accentIndex: 4,
+        targetDaysPerWeek: 6,
+        reminderHour: 22,
+        completedDays: _habitHistory(now, days: 16, missedOffsets: {2, 9}),
+      ),
+    ];
+  }
+
+  /// Sample history: the last [days] days completed, except the given
+  /// offsets from today, so streaks, heatmaps, and insights have a
+  /// realistic shape on first launch.
+  static Set<DateTime> _habitHistory(
+    DateTime now, {
+    required int days,
+    required Set<int> missedOffsets,
+  }) {
+    return {
+      for (var offset = 0; offset < days; offset++)
+        if (!missedOffsets.contains(offset))
+          habitDay(now).subtract(Duration(days: offset)),
+    };
   }
 
   late List<StudyTask> _tasks;
+  late List<Habit> _habits;
 
   List<StudyTask> get tasks => List.unmodifiable(_tasks);
   List<StudyTask> get scheduledTasks => sortTasks(_tasks);
@@ -184,6 +254,40 @@ class PlannerStore extends ChangeNotifier {
           task.copyWith(isDone: done, completedAt: done ? DateTime.now() : null)
         else
           task,
+    ];
+    notifyListeners();
+  }
+
+  List<Habit> get habits => List.unmodifiable(_habits);
+
+  int get habitsDoneToday =>
+      _habits.where((habit) => isDoneOn(habit, DateTime.now())).length;
+
+  int get habitMomentum => weeklyMomentumScore(_habits, DateTime.now());
+
+  int get bestHabitStreak {
+    var best = 0;
+    for (final habit in _habits) {
+      final streak = currentHabitStreak(habit, DateTime.now());
+      if (streak > best) best = streak;
+    }
+    return best;
+  }
+
+  List<Habit> get habitsAtRisk => atRiskHabits(_habits, DateTime.now());
+
+  List<CoachInsight> get habitInsights => coachInsights(_habits, DateTime.now());
+
+  void addHabit(Habit habit) {
+    _habits = [..._habits, habit];
+    notifyListeners();
+  }
+
+  void toggleHabitToday(String id) {
+    final today = DateTime.now();
+    _habits = [
+      for (final habit in _habits)
+        if (habit.id == id) toggleHabitDay(habit, today) else habit,
     ];
     notifyListeners();
   }
