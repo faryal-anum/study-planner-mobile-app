@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'screens/analytics_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/focus_screen.dart';
+import 'screens/habits_screen.dart';
 import 'screens/planner_screen.dart';
 import 'screens/settings_screen.dart';
 import 'services/planner_store.dart';
@@ -70,6 +71,7 @@ class _HomeShellState extends State<_HomeShell> {
         onOpenPlanner: () => setState(() => _index = 1),
       ),
       PlannerScreen(store: widget.store),
+      HabitsScreen(store: widget.store),
       FocusScreen(store: widget.store),
       AnalyticsScreen(store: widget.store),
       SettingsScreen(
@@ -106,6 +108,11 @@ class _HomeShellState extends State<_HomeShell> {
             icon: Icon(Icons.event_note_outlined),
             selectedIcon: Icon(Icons.event_note),
             label: 'Planner',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.local_fire_department_outlined),
+            selectedIcon: Icon(Icons.local_fire_department),
+            label: 'Habits',
           ),
           NavigationDestination(
             icon: Icon(Icons.timer_outlined),
