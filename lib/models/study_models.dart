@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../planner_logic.dart';
 
+export '../habit_logic.dart' show Habit;
 export '../planner_logic.dart' show Priority, PriorityWeight, StudyTask, PomodoroSession;
 
 class Subject {
